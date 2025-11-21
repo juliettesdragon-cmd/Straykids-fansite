@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>STRAY KIDS — H.O.P. × D.O I.T Fan Site</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    /* --- Reset & helpers --- */
+    :root{
+      --bg:#0b0b0b; --fg:#eee; --accent:#ff5d7a; --accent-2:#4ee6ff; --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; background:var(--bg); color:var(--fg);}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* --- Top nav --- */
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .mark{width:54px;height:54px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-family:'Press Start 2P';background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#081018}
+    nav{display:flex;gap:14px}
+    .btn{padding:8px 12px;border-radius:10px;background:var(--glass);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+
+    /* --- theme toggles --- */
+    .theme-switch{display:flex;gap:8px}
+    .chip{padding:6px 10px;border-radius:999px;cursor:pointer;font-size:13px}
+
+    /* --- Hero --- */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:28px}
+    .hero-card{padding:28px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.04)}
+    .kicker{font-weight:800;letter-spacing:1px}
+    .headline{font-size:36px;margin:6px 0 12px}
+    .sub{opacity:0.8}
+    .cover-preview{height:320px;border-radius:12px;background-size:cover;background-position:center;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+
+    /* --- Cards / grid --- */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:22px}
+    .card{padding:14px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.03)}
+    .meta{font-size:13px;opacity:0.85}
+
+    /* --- footer --- */
+    footer{margin:48px 0 12px;color:rgba(255,255,255,0.6);font-size:13px;text-align:center}
+
+    /* --- theme variables for H.O.P. and D.O I.T --- */
+    .hop-theme{--bg:#0b0712;--fg:#f7eef8;--accent:#ff69a3;--accent-2:#ffd86b}
+    .doit-theme{--bg:#081026;--fg:#e9f6ff;--accent:#4be3ff;--accent-2:#7effa3}
+
+    /* --- theme-specific flair --- */
+    .hop-banner{background:linear-gradient(120deg,var(--accent),var(--accent-2));padding:10px;border-radius:10px;color:#081018;font-weight:800}
+    .doit-banner{background:linear-gradient(120deg,var(--accent-2),var(--accent));padding:10px;border-radius:10px;color:#081018;font-weight:800}
+
+    /* --- responsive --- */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      .cover-preview{height:240px}
+    }
+
+    /* --- small interactive bits --- */
+    .glitch{position:relative;display:inline-block}
+    .glitch::after,.glitch::before{content:attr(data-text);position:absolute;left:0;top:0;mix-blend-mode:screen}
+    .glitch::before{transform:translate(2px, -2px);opacity:0.8}
+    .glitch::after{transform:translate(-2px, 2px);opacity:0.6}
+
+  </style>
+</head>
+<body class="hop-theme">
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="mark">SK</div>
+        <div>
+          <div style="font-weight:800">STRAY KIDS — Fan Hub</div>
+          <div style="font-size:12px;opacity:0.7">H.O.P. × D.O I.T inspired themes</div>
+        </div>
+      </div>
+      <nav>
+        <div class="theme-switch">
+          <div class="chip btn" id="set-hop">H.O.P. Theme</div>
+          <div class="chip btn" id="set-doit">D.O I.T Theme</div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <div class="kicker hop-banner" id="mode-banner">H.O.P. Mode</div>
+          <h1 class="headline glitch" data-text="H.O.P. × D.O I.T" style="font-size:44px">H.O.P. × D.O I.T</h1>
+          <p class="sub">Split aesthetic fan site toggling between the playful, pastel-glow energy of H.O.P. and the neon cyber/urban mood of D.O I.T. Use the buttons above to switch themes. Replace the placeholder art with your own images in the <code>#cover</code> element.</p>
+
+          <div style="margin-top:18px;display:flex;gap:10px">
+            <button class="btn" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">Open gallery</button>
+            <button class="btn" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">About the releases</button>
+          </div>
+
+          <div style="margin-top:18px;font-size:13px;opacity:0.9">Quick actions: <span style="opacity:0.8">Download theme CSS • Preview mobile layout • Swap cover art</span></div>
+        </div>
+
+        <div>
+          <!-- Replace the background-image URL below with your cover image (keep ratio ~1:1.1) -->
+          <div id="cover" class="cover-preview" style="background-image:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.2)), url('PLACEHOLDER_HOP_COVER.jpg')"></div>
+          <div style="margin-top:10px;display:flex;gap:10px">
+            <div class="card" style="flex:1">
+              <div class="meta">Release</div>
+              <div style="font-weight:700">H.O.P. — Album</div>
+            </div>
+            <div class="card" style="width:160px;text-align:center">
+              <div class="meta">EP</div>
+              <div style="font-weight:700">D.O I.T</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" class="grid">
+        <div class="card">
+          <div style="height:130px;border-radius:8px;background-size:cover;background-position:center; background-image:url('PLACEHOLDER_1.jpg')"></div>
+          <div style="margin-top:8px;font-weight:700">Visual A — H.O.P.</div>
+          <div class="meta">Vibe: pastel neon, soft grain</div>
+        </div>
+        <div class="card">
+          <div style="height:130px;border-radius:8px;background-size:cover;background-position:center; background-image:url('PLACEHOLDER_2.jpg')"></div>
+          <div style="margin-top:8px;font-weight:700">Visual B — D.O I.T</div>
+          <div class="meta">Vibe: cyber grit, glass reflections</div>
+        </div>
+        <div class="card">
+          <div style="height:130px;border-radius:8px;background-size:cover;background-position:center; background-image:url('PLACEHOLDER_3.jpg')"></div>
+          <div style="margin-top:8px;font-weight:700">Poster mock</div>
+          <div class="meta">Use for social headers</div>
+        </div>
+        <div class="card">
+          <div style="height:130px;border-radius:8px;background-size:cover;background-position:center; background-image:url('PLACEHOLDER_4.jpg')"></div>
+          <div style="margin-top:8px;font-weight:700">Phone wallpaper</div>
+          <div class="meta">Crop for mobile</div>
+        </div>
+      </section>
+
+      <section id="about" style="margin-top:22px">
+        <div class="card" style="padding:20px">
+          <h3 style="margin:0 0 8px">About this fan site</h3>
+          <p style="margin:0 0 8px" class="sub">This single-file template contains two interchangeable themes inspired by H.O.P. (warm pastel-glow) and D.O I.T (neon/cyber). Everything runs client-side — no build steps required. Swap images in the top of the file, and edit color variables at the top of the stylesheet to tune tones.</p>
+
+          <details style="margin-top:8px;padding:8px;background:rgba(255,255,255,0.02);border-radius:8px">
+            <summary style="cursor:pointer">Developer notes — how to customize</summary>
+            <ul style="margin:10px 0 0 18px">
+              <li>Replace <code>PLACEHOLDER_HOP_COVER.jpg</code> and <code>PLACEHOLDER_*.jpg</code> with your own images. Use same filenames or update the inline CSS URL.</li>
+              <li>Edit colors by switching the <code>body</code> class to <code>hop-theme</code> or <code>doit-theme</code>. Variables live at the top of the CSS.</li>
+              <li>If you want to embed audio or videos, use official embeds (YouTube/SoundCloud) and ensure you have permission to share.</li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      Made with chaotic love. Replace images with your own fan art. This is an unofficial fan project — not affiliated with Stray Kids or JYP Entertainment.
+    </footer>
+  </div>
+
+  <script>
+    // Theme switching logic
+    const hopBtn = document.getElementById('set-hop');
+    const doitBtn = document.getElementById('set-doit');
+    const body = document.body;
+    const banner = document.getElementById('mode-banner');
+    const cover = document.getElementById('cover');
+
+    function setHop(){
+      body.className = 'hop-theme';
+      banner.className = 'kicker hop-banner';
+      banner.textContent = 'H.O.P. Mode';
+      cover.style.backgroundImage = "linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.2)), url('PLACEHOLDER_HOP_COVER.jpg')";
+    }
+    function setDoit(){
+      body.className = 'doit-theme';
+      banner.className = 'kicker doit-banner';
+      banner.textContent = 'D.O I.T Mode';
+      cover.style.backgroundImage = "linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.2)), url('PLACEHOLDER_DOIT_COVER.jpg')";
+    }
+
+    hopBtn.addEventListener('click', setHop);
+    doitBtn.addEventListener('click', setDoit);
+
+    // Set initial theme state
+    setHop();
+
+  </script>
+</body>
+</html>
